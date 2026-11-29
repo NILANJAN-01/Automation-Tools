@@ -1,0 +1,129 @@
+# ---------------------------------------------------------------------------
+# Auto-update release pipeline pieces.
+#
+# Add to your project's .gitlab-ci.yml:
+#
+#   include:
+#     - local: ci/release.gitlab-ci.yml
+#
+# Then:
+#   1. Set APP_NAME / PACKAGE_NAME below (PACKAGE_NAME must equal
+#      UpdaterConfig.package_name in the app).
+#   2. Make your existing Windows/Linux build jobs produce
+#      dist/release/<APP_NAME>-<version>-<platform>.zip  (see the two
+#      .build_*_example jobs at the bottom - copy what you need).
+#   3. Put the names of those build jobs in publish_update_package.needs.
+#
+# Release flow:  git tag -a v1.4.0 -m "What changed" && git push origin v1.4.0
+#   build_* (yours) -> publish_update_package -> create_release
+#
+# Optional CI/CD variable UPDATE_MIN_VERSION (e.g. "1.2.0"): clients older than
+# that get a mandatory update. Set it as a pipeline variable when tagging, or
+# leave it unset.
+# ---------------------------------------------------------------------------
+
+variables:
+  APP_NAME: "MyApp"          # EDIT: folder / zip prefix
+  PACKAGE_NAME: "myapp"      # EDIT: generic package name (== UpdaterConfig.package_name)
+
+.release_tag_rules:
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+
+publish_update_package:
+  stage: deploy
+  image: python:3.12-slim
+  extends: .release_tag_rules
+  needs:                       # EDIT: your build job names (artifacts: dist/release/*.zip)
+    - job: build_windows
+      artifacts: true
+    - job: build_linux
+      artifacts: true
+  script:
+    - VERSION="${CI_COMMIT_TAG#v}"
+    - |
+      if [ -n "$CI_COMMIT_TAG_MESSAGE" ]; then
+        printf '%s\n' "$CI_COMMIT_TAG_MESSAGE" > release_notes.md
+      else
+        printf 'Release %s\n' "$CI_COMMIT_TAG" > release_notes.md
+      fi
+    - >
+      python ci/scripts/publish_release.py
+      --dist dist/release
+      --version "$VERSION"
+      --package "$PACKAGE_NAME"
+      --notes-file release_notes.md
+      --min-version "${UPDATE_MIN_VERSION:-}"
+  artifacts:
+    paths:
+      - dist/release/manifest.json
+      - release_notes.md
+    reports:
+      dotenv: release.env      # PACKAGE_BASE_URL, ASSET_WINDOWS_X86_64, ASSET_LINUX_X86_64
+
+create_release:
+  stage: deploy
+  # Newer GitLab versions can use registry.gitlab.com/gitlab-org/cli:latest (glab) for the release keyword.
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  extends: .release_tag_rules
+  needs:
+    - job: publish_update_package
+      artifacts: true
+  script:
+    - echo "Creating release $CI_COMMIT_TAG"
+  release:
+    tag_name: "$CI_COMMIT_TAG"
+    name: "$APP_NAME $CI_COMMIT_TAG"
+    description: "./release_notes.md"
+    assets:
+      links:                   # EDIT if you add/remove platforms
+        - name: "$APP_NAME Windows (x86_64)"
+          url: "$PACKAGE_BASE_URL/$ASSET_WINDOWS_X86_64"
+          link_type: package
+        - name: "$APP_NAME Linux (x86_64)"
+          url: "$PACKAGE_BASE_URL/$ASSET_LINUX_X86_64"
+          link_type: package
+        - name: "manifest.json"
+          url: "$PACKAGE_BASE_URL/manifest.json"
+          link_type: other
+
+# ---------------------------------------------------------------------------
+# EXAMPLES - hidden jobs (leading dot) that never run. Merge the marked lines
+# into your real build jobs, or rename them to build_windows / build_linux.
+# ---------------------------------------------------------------------------
+
+.build_windows_example:
+  stage: build
+  tags: [windows]              # your Windows runner (PowerShell executor)
+  extends: .release_tag_rules
+  script:
+    - $env:VERSION = $env:CI_COMMIT_TAG.TrimStart('v')
+    - python -m pip install -r requirements.txt pyinstaller
+    # (1) stamp version from the tag into the app
+    - python ci/scripts/version_stamp.py --tag "$env:CI_COMMIT_TAG" --out yourapp/_version.py
+    # your existing build -> dist/$APP_NAME/ (onedir with exe, adb, scrcpy, ...)
+    - pyinstaller --noconfirm yourapp.spec
+    # (2) build the helper as a separate ONE-FILE exe and put it in the app folder
+    - pyinstaller --noconfirm --onefile --noconsole --name updater_helper --distpath dist/helper --workpath build/helper updater_helper.py
+    - Copy-Item dist/helper/updater_helper.exe "dist/$env:APP_NAME/"
+    # (3) zip with the platform suffix the updater expects
+    - python ci/scripts/make_zip.py "dist/$env:APP_NAME" "dist/release/$env:APP_NAME-$env:VERSION-windows-x86_64.zip"
+  artifacts:
+    paths: [dist/release/*.zip]
+    expire_in: 1 day           # the permanent copy lives in the Package Registry
+
+.build_linux_example:
+  stage: build
+  image: python:3.12           # or your own image with Qt/system libs
+  extends: .release_tag_rules
+  script:
+    - VERSION="${CI_COMMIT_TAG#v}"
+    - python -m pip install -r requirements.txt pyinstaller
+    - python ci/scripts/version_stamp.py --tag "$CI_COMMIT_TAG" --out yourapp/_version.py
+    - pyinstaller --noconfirm yourapp.spec
+    - pyinstaller --noconfirm --onefile --name updater_helper --distpath dist/helper --workpath build/helper updater_helper.py
+    - cp dist/helper/updater_helper "dist/$APP_NAME/" && chmod +x "dist/$APP_NAME/updater_helper"
+    - python ci/scripts/make_zip.py "dist/$APP_NAME" "dist/release/$APP_NAME-$VERSION-linux-x86_64.zip"
+  artifacts:
+    paths: [dist/release/*.zip]
+    expire_in: 1 day

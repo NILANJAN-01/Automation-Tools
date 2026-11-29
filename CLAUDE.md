@@ -65,3 +65,13 @@ Non-obvious points:
 - Naukri routes every link through `tr.naukri.com`, so links are filtered by anchor text (`SKIP_TEXT` / `GOOD_TEXT`), not by domain. Naukri calendar invites carry a placeholder DTSTART (year 0001), which is ignored.
 - The venv `pythonw.exe` is a launcher that starts a child interpreter, so the Tk window belongs to the child PID. To screenshot it, use `PrintWindow`.
 - After changing rules, re-sort with `main.py --days 14 --all`.
+
+## task_02_gitlab_auto_updater
+
+A library, not a scheduled tool: `update_manager/` is meant to be vendored into a PySide6 + PyInstaller (onedir) app that is released on GitLab. `main.py` is only a diagnostics CLI (`platform`, `check`, `verify-manifest`), and there is no `install_task.ps1`. The design decisions and the integration contract live in its `README.md`; `AGENT_BRIEF.md` is the brief for an agent integrating it into the host app.
+
+Non-obvious points:
+- `update_manager/__init__.py` uses lazy imports on purpose. The `updater_helper` one-file exe then bundles only `swap`/`staging`. Host apps import the submodules (`update_manager.config`, `.qt_bridge`), so PyInstaller sees them.
+- The helper writes `last_update.json` = success *before* launching the new version, because the new version reads it at startup. It overwrites the file only on rollback.
+- Test helpers live in `tests/um_testkit.py`, not `conftest.py`, so the tests can be vendored next to a host app's own helpers. The tests run on Windows and Linux in CI.
+- Windows Smart App Control blocks freshly built unsigned exes (`WinError 4551`). The real-process check therefore used a signed `python.exe` renamed to `MyApp.exe`.
