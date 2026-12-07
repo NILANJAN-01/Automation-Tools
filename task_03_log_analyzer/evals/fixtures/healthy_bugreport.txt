@@ -1,0 +1,44 @@
+========================================================
+== dumpstate: 2026-12-07 10:05:00
+========================================================
+
+Build: demo-userdebug 15 AP1A.000 eng.demo
+Build fingerprint: 'demo/car_x86_64/car:15/AP1A/1:userdebug/test-keys'
+
+------ SYSTEM PROPERTIES (getprop) ------
+[log.tag.TripRecorder]: [I]
+[persist.logd.size]: [1M]
+[ro.build.fingerprint]: [demo/car_x86_64/car:15/AP1A/1:userdebug/test-keys]
+[ro.build.type]: [userdebug]
+------ 0.010s was the duration of 'SYSTEM PROPERTIES' ------
+------ PROCESSES AND THREADS (ps -A -T -Z -O pri,nice,rtprio,sched,pcy,time) ------
+LABEL                          USER           PID   TID  PPID     VSZ    RSS WCHAN            ADDR S PRI  NI RTPRIO SCH  PCY     TIME CMD
+u:r:untrusted_app:s0           u0_a50         700   700   700  100000  20000 0                   0 S  19   0      -   0   fg 00:00:01 zygote64
+u:r:untrusted_app:s0           u0_a50         900   900   700  100000  20000 0                   0 S  19   0      -   0   fg 00:00:01 vendor.demo-vhal
+u:r:untrusted_app:s0           u0_a50        1500  1500   700  100000  20000 0                   0 S  19   0      -   0   fg 00:00:01 system_server
+u:r:untrusted_app:s0           u0_a50        3001  3001   700  100000  20000 0                   0 S  19   0      -   0   fg 00:00:01 com.example.cardemo
+------ 0.050s was the duration of 'PROCESSES AND THREADS' ------
+------ SYSTEM LOG (logcat -v threadtime -v printable -v uid -d *:v) ------
+--------- beginning of main
+2026-12-07 10:00:00.000000  1000  1500  1533 I ActivityManager: System now ready
+2026-12-07 10:00:01.000000  1000  1500  1533 I ActivityManager: Start proc 3001:com.example.cardemo/u0a50 for service {com.example.cardemo/com.example.cardemo.CarDemoService}
+2026-12-07 10:00:01.100000 10050  3001  3001 I CarDemoService: onCreate: connecting to vehicle HAL
+2026-12-07 10:00:01.200000 10050  3001  3001 I CarDemoService: Vehicle HAL connected, version 2
+2026-12-07 10:00:01.300000 10050  3001  3001 I CarDemoService: CarDemoService ready
+2026-12-07 10:00:02.000000 10050  3001  3020 I TripRecorder: Trip 19 started
+2026-12-07 10:00:05.000000 10050  3001  3001 D CarDemoService: speed=0.0
+2026-12-07 10:00:15.000000 10050  3001  3001 D CarDemoService: speed=3.5
+2026-12-07 10:00:25.000000 10050  3001  3001 D CarDemoService: speed=7.0
+2026-12-07 10:00:35.000000 10050  3001  3001 D CarDemoService: speed=10.5
+2026-12-07 10:00:45.000000 10050  3001  3001 D CarDemoService: speed=14.0
+2026-12-07 10:00:55.000000 10050  3001  3001 D CarDemoService: speed=17.5
+2026-12-07 10:01:05.000000 10050  3001  3001 D CarDemoService: speed=21.0
+2026-12-07 10:01:15.000000 10050  3001  3001 D CarDemoService: speed=24.5
+2026-12-07 10:01:25.000000 10050  3001  3001 D CarDemoService: speed=28.0
+2026-12-07 10:01:35.000000 10050  3001  3001 D CarDemoService: speed=31.5
+2026-12-07 10:01:10.000000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 1
+2026-12-07 10:02:00.000000  1000  1500  1533 I ActivityManager: idle maintenance done
+------ 0.300s was the duration of 'SYSTEM LOG' ------
+------ EVENT LOG (logcat -b events -v threadtime -v printable -v uid -d *:v) ------
+--------- beginning of events
+------ 0.100s was the duration of 'EVENT LOG' ------

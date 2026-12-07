@@ -1,0 +1,10 @@
+{
+  "name": "evals",
+  "components": [
+    {"name": "CarDemoService", "sources": ["src/cardemo"], "owner": "demo-car-team",
+     "depends_on": ["vendor.demo-vhal"]},
+    {"name": "DemoVhal", "sources": ["src/demovhal"], "owner": "demo-hal-team"}
+  ],
+  "log_wrappers": [],
+  "redaction": [{"name": "trip", "pattern": "Trip [0-9]+"}]
+}

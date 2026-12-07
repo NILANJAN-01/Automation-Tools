@@ -75,3 +75,17 @@ Non-obvious points:
 - The helper writes `last_update.json` = success *before* launching the new version, because the new version reads it at startup. It overwrites the file only on rollback.
 - Test helpers live in `tests/um_testkit.py`, not `conftest.py`, so the tests can be vendored next to a host app's own helpers. The tests run on Windows and Linux in CI.
 - Windows Smart App Control blocks freshly built unsigned exes (`WinError 4551`). The real-process check therefore used a signed `python.exe` renamed to `MyApp.exe`.
+
+## task_03_log_analyzer
+
+LogAnalyzer: per-component verdicts from Android logs plus root-cause analysis linked to code. Not scheduled: a desktop app (`main.py`, PySide6) and a CLI (`main.py <command>`, the same as `python -m lca`). Design: `docs/PLAN.md`; usage: its `README.md`.
+
+Two engines in one workspace (`lca/codeengine/workspace.py`): the log engine (`lca/`: collector, parser, detectors, correlator, explainer, report) and the code engine (GitLab sync into a source memory, then `rca.py` links findings to code lines, recent commits and owners).
+
+Non-obvious points:
+- The engines are standard library only. Keep it that way; PySide6 is only for `lca_app/`.
+- `remem/` (Rust, std-only) and `lca/codeengine/pyremem.py` implement the same memory store and JSON-lines protocol; `tests/test_codeengine.py` runs one contract test against every engine that can start. Smart App Control blocks a locally built `remem.exe`, so on the dev PC the Python engine is used.
+- The GitLab token lives only in Credential Manager (or `LCA_GITLAB_TOKEN`), never in workspace files; plain http is refused except to localhost.
+- Live capture (`lca/collector/adb.py`) only writes raw bytes on the reader thread. Indexing, gzip and retention run on a worker thread (`logstore.py`), so logd never cuts the reader off. It changes the device only when asked (`--clear`, `--buffer-size`), clears once, at the start, after saving the buffers.
+- Large captures are analysed through per-segment indexes and extracts, never by re-reading raw lines. A finding must never become "No problem seen" because lines were dropped, filtered or deleted: such cases add a "Cannot tell" reason instead.
+- Tests use a mock GitLab (`tests/mock_gitlab.py`) and a simulated adb (`tests/fake_adb.py`); nothing was run against a real device or a real GitLab yet.
