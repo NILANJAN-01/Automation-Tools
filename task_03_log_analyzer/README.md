@@ -4,6 +4,18 @@ Per-component verdicts (**Problem**, **Suspicious**, **No problem seen**, **Cann
 Android logs, backed by facts indexed from the component's source, with root-cause analysis that links
 each finding to the code (pulled from GitLab) and to who should fix it. Design: [`docs/PLAN.md`](docs/PLAN.md).
 
+## Download (Windows, nothing to install)
+
+[`release/LogAnalyzer-0.1.0-windows-x64.zip`](release/LogAnalyzer-0.1.0-windows-x64.zip): unzip it anywhere and run
+`LogAnalyzer\LogAnalyzer.exe` (desktop app) or `LogAnalyzer\lca.exe` (command line, e.g. `lca.exe doctor`).
+Python, Qt and the Rust memory engine (`remem.exe`) are inside. Keep the whole folder together.
+
+The exes are not code-signed. Windows SmartScreen asks first ("More info" > "Run anyway"); Smart App Control
+or a company application policy blocks them until they are signed. To build the package yourself:
+`powershell -ExecutionPolicy Bypass -File packaginguild.ps1` (needs Python 3.11+ and Rust).
+
+## From source
+
 Python 3.11+. The engines use only the standard library; the desktop app needs PySide6. Run from this folder.
 
 ```powershell

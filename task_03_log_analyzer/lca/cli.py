@@ -223,6 +223,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--format", choices=["text", "json", "html"], default="text")
     p.set_defaults(fn=cmd_rca)
 
+    p = sub.add_parser("doctor", help="show what this installation uses: memory engine, adb, Qt, versions")
+    p.set_defaults(fn=cmd_doctor)
+
     p = sub.add_parser("search", help="search the source memory")
     p.add_argument("--workspace", required=True)
     p.add_argument("query")
@@ -273,6 +276,33 @@ def cmd_search(a) -> int:
             print("%s/%s:%d: %s" % (h["repo"], h["path"], h["line"], h["text"].strip()))
     finally:
         ws.close()
+    return 0
+
+
+def cmd_doctor(a) -> int:
+    """Checks an installation (also a packaged one): which memory engine starts, and the tools."""
+    import platform
+    import shutil
+    import tempfile
+    from .analyze import VERSION
+    from .codeengine.memory import find_binary, open_memory
+    print("LogAnalyzer %s, Python %s on %s%s" % (VERSION, platform.python_version(), platform.platform(),
+                                                 " (packaged)" if getattr(sys, "frozen", False) else ""))
+    print("remem binary: %s" % (find_binary() or "not found"))
+    d = tempfile.mkdtemp()
+    try:
+        m, note = open_memory(d, "auto")
+        print("memory engine: %s (%s)" % (m.engine, note))
+        m.close()
+    finally:
+        import shutil as _sh
+        _sh.rmtree(d, ignore_errors=True)
+    try:
+        import PySide6
+        print("Qt (PySide6): %s" % PySide6.__version__)
+    except ImportError:
+        print("Qt (PySide6): not installed (desktop app unavailable)")
+    print("adb: %s" % (shutil.which("adb") or "not on PATH (needed only for live capture)"))
     return 0
 
 

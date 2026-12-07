@@ -71,3 +71,31 @@ jobs:
       - uses: actions/checkout@v4
       - run: cargo test --release
       - run: cargo build --release
+
+  log-analyzer-package:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: task_03_log_analyzer
+        shell: pwsh
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: powershell -ExecutionPolicy Bypass -File packaging\build.ps1
+      - name: Smoke-test the packaged programs
+        run: |
+          $doc = & dist\LogAnalyzer\lca.exe doctor | Out-String
+          Write-Host $doc
+          if ($doc -notmatch "memory engine: rust") { throw "packaged build did not start the Rust engine" }
+          & dist\LogAnalyzer\lca.exe analyze evals\fixtures\faulty_bugreport.txt --profile evals\fixtures\profile.json | Select-Object -First 3
+          if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 3) { throw "lca.exe analyze failed: $LASTEXITCODE" }
+          $p = Start-Process dist\LogAnalyzer\LogAnalyzer.exe -ArgumentList "--selftest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "LogAnalyzer.exe --selftest failed: $($p.ExitCode)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LogAnalyzer-windows-x64
+          path: task_03_log_analyzer/dist/LogAnalyzer-*-windows-x64.zip

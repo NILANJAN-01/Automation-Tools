@@ -37,7 +37,8 @@ def _read(path: str) -> str:
 
 def git_commit(path: str) -> Optional[str]:
     try:
-        p = subprocess.run(["git", "-C", path, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10)
+        p = subprocess.run(["git", "-C", path, "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         return p.stdout.strip() or None if p.returncode == 0 else None
     except (OSError, subprocess.SubprocessError):
         return None
