@@ -6,6 +6,7 @@ Small Python tools that automate everyday tasks on Windows. Each tool lives in i
 |---|---|---|
 | [`task_01_job_mail_notifier`](task_01_job_mail_notifier/README.md) | Reads Gmail over IMAP (app password, no AI) for interviews, recruiter calls, application updates and job alerts. Lists them day by day in an always-on desktop popup, with Gmail and job-portal links. | At sign-in, every 2 min and on unlock (Task Scheduler) |
 | [`task_02_gitlab_auto_updater`](task_02_gitlab_auto_updater/README.md) | Auto-update backend for a PySide/PyInstaller desktop app released on GitLab: checks a private project's Releases, downloads and verifies the zip, swaps the install folder with health check and rollback. Includes the GitLab CI publish jobs and a brief for an AI agent to integrate it. | Inside the host app (library), plus a `main.py` diagnostics CLI |
+| [`task_03_log_analyzer`](task_03_log_analyzer/README.md) | LogAnalyzer: root-cause analysis of Android / Automotive logs before a bug reaches a developer. Gives each component a verdict (Problem, Suspicious, No problem seen, Cannot tell), finds crashes, ANRs (with thread dumps), services that stopped, and links each finding to the source lines and recent commits in GitLab and to the owning team. Desktop app (PySide6) and CLI; live adb capture that scales to very long runs. | On demand (desktop app or CLI) |
 
 <img src="task_01_job_mail_notifier/assets/screenshot.png" alt="Job Mail Notifier popup with sample data" width="360">
 

@@ -1,0 +1,12 @@
+[package]
+name = "remem"
+version = "0.1.0"
+edition = "2021"
+description = "Source-code memory for LogAnalyzer: content-addressed store, snapshots and a trigram index, served over JSON lines on stdio"
+
+# Standard library only: no build scripts, nothing downloaded at build time.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true

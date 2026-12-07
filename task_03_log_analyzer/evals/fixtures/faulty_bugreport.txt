@@ -1,0 +1,98 @@
+========================================================
+== dumpstate: 2026-12-07 10:05:00
+========================================================
+
+Build: demo-userdebug 15 AP1A.000 eng.demo
+Build fingerprint: 'demo/car_x86_64/car:15/AP1A/1:userdebug/test-keys'
+
+------ SYSTEM PROPERTIES (getprop) ------
+[log.tag.TripRecorder]: [I]
+[persist.logd.size]: [1M]
+[ro.build.fingerprint]: [demo/car_x86_64/car:15/AP1A/1:userdebug/test-keys]
+[ro.build.type]: [userdebug]
+------ 0.010s was the duration of 'SYSTEM PROPERTIES' ------
+------ PROCESSES AND THREADS (ps -A -T -Z -O pri,nice,rtprio,sched,pcy,time) ------
+LABEL                          USER           PID   TID  PPID     VSZ    RSS WCHAN            ADDR S PRI  NI RTPRIO SCH  PCY     TIME CMD
+u:r:untrusted_app:s0           u0_a50         700   700   700  100000  20000 0                   0 S  19   0      -   0   fg 00:00:01 zygote64
+u:r:untrusted_app:s0           u0_a50         900   900   700  100000  20000 0                   0 S  19   0      -   0   fg 00:00:01 vendor.demo-vhal
+u:r:untrusted_app:s0           u0_a50        1500  1500   700  100000  20000 0                   0 S  19   0      -   0   fg 00:00:01 system_server
+u:r:untrusted_app:s0           u0_a50        3001  3001   700  100000  20000 0                   0 S  19   0      -   0   fg 00:00:01 com.example.cardemo
+------ 0.050s was the duration of 'PROCESSES AND THREADS' ------
+------ SYSTEM LOG (logcat -v threadtime -v printable -v uid -d *:v) ------
+--------- beginning of main
+2026-12-07 10:00:01.000000  1000  1500  1533 I ActivityManager: Start proc 3001:com.example.cardemo/u0a50 for service {com.example.cardemo/com.example.cardemo.CarDemoService}
+2026-12-07 10:00:01.100000 10050  3001  3001 I CarDemoService: onCreate: connecting to vehicle HAL
+2026-12-07 10:00:01.200000 10050  3001  3001 I CarDemoService: Vehicle HAL connected, version 2
+2026-12-07 10:00:01.300000 10050  3001  3001 I CarDemoService: CarDemoService ready
+2026-12-07 10:00:02.000000 10050  3001  3020 I TripRecorder: Trip 41 started
+2026-12-07 10:00:10.000000 10050  3001  3020 W TripRecorder: Could not save trip to /data/user/0/trip.db: No space left on device
+2026-12-07 10:00:12.000000  1000   900   900 W audit   : type=1400 audit(0.0:41): avc:  denied  { read } for  pid=900 comm="demo-vhal" name="speed" dev="sysfs" ino=1234 scontext=u:r:hal_vehicle_default:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0
+2026-12-07 10:00:13.000000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 1
+2026-12-07 10:00:13.200000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 2
+2026-12-07 10:00:13.400000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 3
+2026-12-07 10:00:13.600000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 4
+2026-12-07 10:00:13.800000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 5
+2026-12-07 10:00:14.000000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 6
+2026-12-07 10:00:14.200000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 7
+2026-12-07 10:00:14.400000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 8
+2026-12-07 10:00:14.600000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 9
+2026-12-07 10:00:14.800000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 10
+2026-12-07 10:00:15.000000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 11
+2026-12-07 10:00:15.200000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 12
+2026-12-07 10:00:15.400000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 13
+2026-12-07 10:00:15.600000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 14
+2026-12-07 10:00:15.800000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 15
+2026-12-07 10:00:16.000000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 16
+2026-12-07 10:00:16.200000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 17
+2026-12-07 10:00:16.400000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 18
+2026-12-07 10:00:16.600000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 19
+2026-12-07 10:00:16.800000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 20
+2026-12-07 10:00:17.000000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 21
+2026-12-07 10:00:17.200000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 22
+2026-12-07 10:00:17.400000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 23
+2026-12-07 10:00:17.600000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 24
+2026-12-07 10:00:17.800000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 25
+2026-12-07 10:00:18.000000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 26
+2026-12-07 10:00:18.200000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 27
+2026-12-07 10:00:18.400000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 28
+2026-12-07 10:00:18.600000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 29
+2026-12-07 10:00:18.800000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 30
+--------- beginning of crash
+2026-12-07 10:00:20.000000  1076   900   905 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 905 (demo-vhal), pid 900 (demo-vhal)
+2026-12-07 10:00:20.200000     0   960   960 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+2026-12-07 10:00:20.200000     0   960   960 F DEBUG   : Build fingerprint: 'demo/car_x86_64/car:15/AP1A/1:userdebug/test-keys'
+2026-12-07 10:00:20.200000     0   960   960 F DEBUG   : pid: 900, tid: 905, name: demo-vhal  >>> vendor.demo-vhal <<<
+2026-12-07 10:00:20.200000     0   960   960 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+2026-12-07 10:00:20.200000     0   960   960 F DEBUG   : Cause: null pointer dereference
+2026-12-07 10:00:20.200000     0   960   960 F DEBUG   : backtrace:
+2026-12-07 10:00:20.200000     0   960   960 F DEBUG   :       #00 pc 0000000000012a4c  /vendor/bin/hw/android.hardware.automotive.vehicle-demo (DemoVhal::get(int)+44)
+2026-12-07 10:00:20.200000     0   960   960 F DEBUG   :       #01 pc 0000000000013f10  /vendor/bin/hw/android.hardware.automotive.vehicle-demo (main+128)
+--------- switch to main
+2026-12-07 10:00:20.400000     0     1     1 I init    : Service 'vendor.demo-vhal' (pid 900) received signal 11
+2026-12-07 10:00:20.500000 10050  3001  3010 W CarDemoService: binderDied: vehicle HAL died
+--------- switch to crash
+2026-12-07 10:00:21.000000 10050  3001  3001 E AndroidRuntime: FATAL EXCEPTION: main
+2026-12-07 10:00:21.000000 10050  3001  3001 E AndroidRuntime: Process: com.example.cardemo, PID: 3001
+2026-12-07 10:00:21.000000 10050  3001  3001 E AndroidRuntime: java.lang.IllegalStateException: HAL not available
+2026-12-07 10:00:21.000000 10050  3001  3001 E AndroidRuntime: 	at com.example.cardemo.CarDemoService.onSpeedChanged(CarDemoService.java:29)
+2026-12-07 10:00:21.000000 10050  3001  3001 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+--------- switch to system
+2026-12-07 10:00:21.200000  1000  1500  1600 I ActivityManager: Process com.example.cardemo (pid 3001) has died: fg  SVC
+2026-12-07 10:00:21.300000  1000  1500  1600 W ActivityManager: Scheduling restart of crashed service com.example.cardemo/.CarDemoService in 1000ms for start-requested
+--------- switch to main
+2026-12-07 10:00:22.500000  1000  1500  1533 I ActivityManager: Start proc 3101:com.example.cardemo/u0a50 for service {com.example.cardemo/com.example.cardemo.CarDemoService}
+2026-12-07 10:00:22.600000 10050  3101  3101 I CarDemoService: onCreate: connecting to vehicle HAL
+2026-12-07 10:00:22.700000 10050  3101  3101 E CarDemoService: Failed to connect to vehicle HAL
+2026-12-07 10:00:22.700000 10050  3101  3101 E CarDemoService: android.os.DeadObjectException
+2026-12-07 10:00:22.800000 10050  3101  3101 I CarDemoService: CarDemoService ready
+--------- switch to system
+2026-12-07 10:01:00.000000  1000  1500  1700 E ActivityManager: ANR in com.example.player (com.example.player/.ui.PlayerActivity)
+2026-12-07 10:01:00.000000  1000  1500  1700 E ActivityManager: PID: 5001
+2026-12-07 10:01:00.000000  1000  1500  1700 E ActivityManager: Reason: Input dispatching timed out (Waited 5001ms for MotionEvent)
+2026-12-07 10:02:00.000000  1000  1500  1533 I ActivityManager: idle maintenance done
+------ 0.300s was the duration of 'SYSTEM LOG' ------
+------ EVENT LOG (logcat -b events -v threadtime -v printable -v uid -d *:v) ------
+--------- beginning of events
+2026-12-07 10:00:15.000000 10050  3001  3001 I liblog  : 12
+2026-12-07 10:00:22.500000  1000  1500  1533 I am_proc_start: [0,3101,10050,com.example.cardemo,service,{com.example.cardemo/com.example.cardemo.CarDemoService}]
+------ 0.100s was the duration of 'EVENT LOG' ------

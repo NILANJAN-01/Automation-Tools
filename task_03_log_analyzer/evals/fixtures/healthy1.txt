@@ -1,0 +1,19 @@
+--------- beginning of main
+2026-12-07 10:00:00.000000  1000  1500  1533 I ActivityManager: System now ready
+2026-12-07 10:00:01.000000  1000  1500  1533 I ActivityManager: Start proc 3001:com.example.cardemo/u0a50 for service {com.example.cardemo/com.example.cardemo.CarDemoService}
+2026-12-07 10:00:01.100000 10050  3001  3001 I CarDemoService: onCreate: connecting to vehicle HAL
+2026-12-07 10:00:01.200000 10050  3001  3001 I CarDemoService: Vehicle HAL connected, version 2
+2026-12-07 10:00:01.300000 10050  3001  3001 I CarDemoService: CarDemoService ready
+2026-12-07 10:00:02.000000 10050  3001  3020 I TripRecorder: Trip 17 started
+2026-12-07 10:00:05.000000 10050  3001  3001 D CarDemoService: speed=0.0
+2026-12-07 10:00:15.000000 10050  3001  3001 D CarDemoService: speed=3.5
+2026-12-07 10:00:25.000000 10050  3001  3001 D CarDemoService: speed=7.0
+2026-12-07 10:00:35.000000 10050  3001  3001 D CarDemoService: speed=10.5
+2026-12-07 10:00:45.000000 10050  3001  3001 D CarDemoService: speed=14.0
+2026-12-07 10:00:55.000000 10050  3001  3001 D CarDemoService: speed=17.5
+2026-12-07 10:01:05.000000 10050  3001  3001 D CarDemoService: speed=21.0
+2026-12-07 10:01:15.000000 10050  3001  3001 D CarDemoService: speed=24.5
+2026-12-07 10:01:25.000000 10050  3001  3001 D CarDemoService: speed=28.0
+2026-12-07 10:01:35.000000 10050  3001  3001 D CarDemoService: speed=31.5
+2026-12-07 10:01:00.000000 10050  3001  3001 W CarDemoService: Retrying HAL call, attempt 1
+2026-12-07 10:02:00.000000  1000  1500  1533 I ActivityManager: idle maintenance done

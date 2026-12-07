@@ -1,0 +1,4 @@
+service vendor.demo-vhal /vendor/bin/hw/android.hardware.automotive.vehicle-demo
+    class hal
+    user vehicle_network
+    group system inet

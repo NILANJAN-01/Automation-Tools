@@ -1,0 +1,5 @@
+remem/target/
+__pycache__/
+*.pyc
+packs/
+workspace/

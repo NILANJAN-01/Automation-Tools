@@ -1,0 +1,5 @@
+# The log and code engines use only the Python standard library (3.11+).
+# Desktop app:
+PySide6-Essentials>=6.5
+# Optional, for token storage outside Windows (Windows uses Credential Manager directly):
+# keyring

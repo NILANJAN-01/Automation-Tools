@@ -1,0 +1,13 @@
+{
+  "name": "aosp",
+  "components": [
+    {"name": "CarService", "sources": ["packages/services/Car/service", "packages/services/Car/service-builtin"],
+     "owner": "car-framework", "packages": ["com.android.car"], "processes": ["com.android.car"]},
+    {"name": "CarServiceHelper", "sources": ["frameworks/opt/car/services"],
+     "owner": "car-framework", "processes": ["system_server"]},
+    {"name": "VehicleHalDefault", "sources": ["hardware/interfaces/automotive/vehicle/aidl/impl"],
+     "owner": "vehicle-hal"}
+  ],
+  "log_wrappers": [],
+  "redaction": []
+}
