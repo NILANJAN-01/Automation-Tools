@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 import threading
 from typing import Any, List, Optional
 
@@ -16,11 +17,15 @@ from .pyremem import PyRemem, RememError
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 EXE = "remem.exe" if os.name == "nt" else "remem"
+# A windowed app must not flash a console window for each helper process it starts.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 def find_binary() -> Optional[str]:
     env = os.environ.get("LCA_REMEM_BIN")
     cands = [env] if env else []
+    if getattr(sys, "frozen", False):  # packaged build: remem.exe ships next to the exe or in _internal
+        cands += [os.path.join(getattr(sys, "_MEIPASS", ""), EXE), os.path.join(os.path.dirname(sys.executable), EXE)]
     cands += [os.path.join(ROOT, "remem", "target", "release", EXE), os.path.join(ROOT, "bin", EXE)]
     return next((c for c in cands if c and os.path.isfile(c)), None)
 
@@ -34,7 +39,7 @@ class RustRemem:
         os.makedirs(store, exist_ok=True)
         self.proc = subprocess.Popen([binary, "serve", "--store", store], stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                                     encoding="utf-8", bufsize=1)
+                                     encoding="utf-8", bufsize=1, creationflags=NO_WINDOW)
         self.lock = threading.Lock()
         self.next_id = 0
         self.ping()

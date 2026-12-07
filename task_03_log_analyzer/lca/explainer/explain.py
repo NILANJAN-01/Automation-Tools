@@ -81,7 +81,8 @@ class Explainer:
         return text
 
     def _run(self, prompt: str) -> str:
-        p = subprocess.run(self.command, shell=True, input=prompt, capture_output=True, text=True, timeout=300)
+        p = subprocess.run(self.command, shell=True, input=prompt, capture_output=True, text=True, timeout=300,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         if p.returncode != 0:
             raise RuntimeError("explainer command failed: %s" % p.stderr.strip()[:300])
         return p.stdout.strip()

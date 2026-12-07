@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 packs/
 workspace/
+build/
+dist/
+.venv/

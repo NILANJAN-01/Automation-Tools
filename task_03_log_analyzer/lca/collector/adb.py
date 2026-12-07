@@ -45,6 +45,7 @@ from .session import Session, TextSource
 LOGCAT_FORMAT = ["-v", "threadtime", "-v", "uid", "-v", "usec", "-v", "year", "-v", "UTC"]
 RE_PROP = re.compile(r"^\[([^\]]+)\]: \[(.*)\]$")
 RE_SIZE = re.compile(r"^(\w+): ring buffer is ([\d.]+\s*\w+)")
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # no console flash from the windowed app
 CLEARABLE = ("main", "system", "crash", "events", "radio", "kernel")
 PS_COMMAND = "cat /proc/sys/kernel/random/boot_id; date +%s; ps -A"
 
@@ -93,7 +94,7 @@ class AdbCapture:
 
     def _run(self, *args: str, timeout: float = 60) -> str:
         try:
-            p = subprocess.run(self._cmd(*args), capture_output=True, timeout=timeout)
+            p = subprocess.run(self._cmd(*args), capture_output=True, timeout=timeout, creationflags=NO_WINDOW)
         except FileNotFoundError:
             raise AdbError("adb not found; install platform-tools or pass --adb")
         except subprocess.TimeoutExpired:
@@ -403,7 +404,8 @@ class AdbCapture:
         out = open(src.path, "wb")
         size = 0
         try:
-            self._proc = subprocess.Popen(self._cmd(*args), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            self._proc = subprocess.Popen(self._cmd(*args), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                          creationflags=NO_WINDOW)
             for raw in self._proc.stdout:
                 out.write(raw)
                 size += len(raw)
